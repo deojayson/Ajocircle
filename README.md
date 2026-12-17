@@ -2,7 +2,9 @@
 
 **Ajo already works because people trust each other. AjoCircle makes that trust visible.**
 
-AjoCircle is a transparent rotating savings app for ajo/esusu groups, built for **Stellar Hacks: Full Orbit**. Members contribute to a shared pot on Stellar; every contribution and payout can be verified publicly, so the group can see who paid, who is next in rotation, and where the pot went.
+AjoCircle is a transparent **rotating savings circle** on Stellar, built for **Stellar Hacks: Full Orbit**.
+
+In Nigeria, these groups are called **ajo** or **esusu**: friends, families or communities contribute on schedule, and each round one member receives the full pot. It is a local form of a rotating savings and credit association (ROSCA), found in many cultures worldwide. Members contribute to a shared pot on Stellar; every contribution and payout can be verified publicly, so the group can see who paid, who is next in rotation, and where the pot went.
 
 ## Demo round on Stellar testnet
 
