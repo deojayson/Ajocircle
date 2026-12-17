@@ -18,14 +18,14 @@ code{word-break:break-all;color:#dbe4ff}.verify{margin-top:14px;padding:14px;bor
 </style></head><body><div class="wrap">
 <header><div class="logo">Ajo<span>Circle</span></div><div class="pill">Stellar testnet demo</div></header>
 <h1>Ajo already works because people trust each other.<br>AjoCircle makes that trust visible.</h1>
-<p class="lead">A transparent rotating savings circle on Stellar. These circles exist worldwide — ajo/esusu in Nigeria, tanda in Mexico, paluwagan in the Philippines: everyone contributes on schedule, and each round one member receives the full pot. Every contribution and payout is recorded on Stellar, so members can see who paid, who is next, and where the pot went.</p>
+<p class="lead">A transparent rotating savings circle on Stellar. These circles exist worldwide — ajo/esusu in Nigeria, tanda in Mexico, paluwagan in the Philippines: everyone contributes on schedule, and each round one member receives the full pot. Every contribution and payout is recorded on Stellar, so members can see who paid, who is next, and where the pot went.</p><p><a href="#create" style="display:inline-block;background:var(--accent);color:#111;padding:14px 20px;border-radius:14px;font-weight:900;text-decoration:none">Try your own demo circle ↓</a></p>
 <div class="grid">
 <section class="card"><h2 id="groupName">Lagos Friends Ajo</h2>
 <div class="stats"><div class="stat"><b>5</b><span>members</span></div><div class="stat"><b>10 XLM</b><span>each round</span></div><div class="stat"><b>50 XLM</b><span>pot payout</span></div></div>
 <h3>Round 1 contributions</h3><div id="members">Loading testnet proof…</div>
 <div class="verify" id="verify">Verifying payout on Stellar Horizon…</div>
 <p class="small">Pot account<br><code id="pot"></code></p></section>
-<aside class="card"><h2>Create your circle</h2>
+<aside class="card" id="create"><h2>Create your own demo circle</h2><p class="small">Change the name, amount and members, then tap Create. Use the Pay buttons to run your round.</p>
 <label>Group name<input id="name" value="Family Ajo"></label>
 <label>Contribution (XLM)<input id="amount" type="number" value="25"></label>
 <label>Frequency<select id="freq"><option>Weekly</option><option>Monthly</option></select></label>
