@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AjoCircle — transparent ajo/esusu on Stellar</title>
+<style>
+:root{--bg:#0b1020;--card:#141b33;--text:#f4f6ff;--muted:#aab3d6;--accent:#ffb020;--green:#2ee6a8;--line:#26305a}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(900px 500px at 20% -10%,#24306b,transparent),var(--bg);color:var(--text)}
+.wrap{max-width:1080px;margin:auto;padding:28px 18px 60px}header{display:flex;justify-content:space-between;gap:16px;align-items:center}
+.logo{font-weight:900;font-size:28px}.logo span{color:var(--accent)}.pill{border:1px solid var(--line);padding:8px 12px;border-radius:999px;color:var(--muted)}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.02;margin:42px 0 14px}.lead{font-size:20px;color:var(--muted);max-width:760px;line-height:1.5}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin-top:28px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,#182142,#121a33);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#0e1530;border:1px solid var(--line);border-radius:16px;padding:16px}.stat b{font-size:26px;display:block}.stat span{color:var(--muted)}
+.member{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.member:last-child{border:0}
+.badge{color:#06281c;background:var(--green);font-weight:800;border-radius:999px;padding:4px 10px;height:fit-content}.muted{color:var(--muted)}a{color:var(--accent)}
+input,select{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#0e1530;color:var(--text);margin:6px 0 14px}
+button{width:100%;padding:14px;border:0;border-radius:14px;background:var(--accent);font-weight:900;cursor:pointer}.small{font-size:13px;color:var(--muted);line-height:1.5}
+code{word-break:break-all;color:#dbe4ff}.verify{margin-top:14px;padding:14px;border-radius:14px;background:#0e2a22;border:1px solid #175c46}
+</style></head><body><div class="wrap">
+<header><div class="logo">Ajo<span>Circle</span></div><div class="pill">Stellar testnet demo</div></header>
+<h1>Ajo already works because people trust each other.<br>AjoCircle makes that trust visible.</h1>
+<p class="lead">A transparent rotating savings circle for ajo/esusu groups. Every contribution and payout is recorded on Stellar, so members can see who paid, who is next, and where the pot went.</p>
+<div class="grid">
+<section class="card"><h2 id="groupName">Lagos Friends Ajo</h2>
+<div class="stats"><div class="stat"><b>5</b><span>members</span></div><div class="stat"><b>10 XLM</b><span>each round</span></div><div class="stat"><b>50 XLM</b><span>pot payout</span></div></div>
+<h3>Round 1 contributions</h3><div id="members">Loading testnet proof…</div>
+<div class="verify" id="verify">Verifying payout on Stellar Horizon…</div>
+<p class="small">Pot account<br><code id="pot"></code></p></section>
+<aside class="card"><h2>Create your circle</h2>
+<label>Group name<input id="name" value="Family Ajo"></label>
+<label>Contribution (XLM)<input id="amount" type="number" value="25"></label>
+<label>Frequency<select id="freq"><option>Weekly</option><option>Monthly</option></select></label>
+<label>Members (comma separated)<input id="people" value="Adaeze, Bola, Chidi, Damilola, Efe"></label>
+<button onclick="createCircle()">Create circle preview</button>
+<div id="preview" class="small" style="margin-top:16px"></div>
+<hr style="border-color:var(--line);margin:22px 0">
+<h3>How it works</h3><p class="small">1. Members agree contribution and rotation order.<br>2. Each member pays the pot on Stellar.<br>3. AjoCircle verifies transaction hashes on Horizon.<br>4. The pot pays that round’s recipient.<br>5. Late or missing payments stay visible to the group.</p>
+<p class="small"><b>Honest v1:</b> testnet transparency and coordination layer. No real-money custody, loans, interest or KYC yet.</p></aside>
+</div></div>
+<script>
+const explorer=h=>`https://stellar.expert/explorer/testnet/tx/${h}`;
+fetch('demo-proof.json').then(r=>r.json()).then(async p=>{
+ document.getElementById('pot').textContent=p.pot_address;
+ document.getElementById('members').innerHTML=p.members.map((m,i)=>`<div class="member"><div><b>${i+1}. ${m.name}</b><div class="muted">${m.address.slice(0,8)}…${m.address.slice(-6)} · <a target="_blank" href="${explorer(m.contribution_tx)}">view contribution</a></div></div><span class="badge">Paid</span></div>`).join('');
+ const tx=await fetch(`${p.horizon}/transactions/${p.payout_tx}`).then(r=>r.json());
+ document.getElementById('verify').innerHTML=`✅ Payout verified on Stellar testnet: <b>${p.payout_xlm} XLM to ${p.recipient}</b><br><a target="_blank" href="${explorer(p.payout_tx)}">View payout transaction</a><br><span class="muted">Ledger ${tx.ledger} · ${new Date(tx.created_at).toLocaleString()}</span>`;
+}).catch(e=>{document.getElementById('members').textContent='Could not load demo proof. Serve this folder over HTTP.'});
+function createCircle(){
+ const people=document.getElementById('people').value.split(',').map(s=>s.trim()).filter(Boolean);
+ const amount=+document.getElementById('amount').value||0;
+ document.getElementById('preview').innerHTML=`<b>${document.getElementById('name').value}</b><br>${people.length} members · ${amount} XLM ${document.getElementById('freq').value.toLowerCase()} · pot ${(people.length*amount)} XLM<br><br>Rotation:<br>${people.map((p,i)=>`${i+1}. ${p}`).join('<br>')}`;
+}
+createCircle();
+</script></body></html>

@@ -1,0 +1,37 @@
+{
+  "network": "Stellar testnet",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "group": "Lagos Friends Ajo",
+  "contribution_xlm": "10",
+  "pot_address": "GBKKSNSAHSXQDFJFNPBQ2MKOF2II7AY7VS76DWYVPJKEJR3VGRIALGA3",
+  "members": [
+    {
+      "name": "Adaeze",
+      "address": "GBRZL7IXGIXKZWQCRBT6QZCCUXANAKAQRPPCDNI633AJDUQPEZWXNY4H",
+      "contribution_tx": "d45151f077c21188c1df5ee746d8cb9c189f49724ec717775be0471469477844"
+    },
+    {
+      "name": "Bola",
+      "address": "GD74SJC6RR7LIT22RJCJZGRDTD74K2O3IFYMEDF2FNVQBJF5WDG4C2L6",
+      "contribution_tx": "c5c767780e9cc831ec59053faca51e61eb16a6c16dea960fe79c221f55670dc6"
+    },
+    {
+      "name": "Chidi",
+      "address": "GA7GLC6Q65NDOXIH5MWE3LYVTEZTKQAI5LWMOZGTHFJSPRO7CQSUCQ6Y",
+      "contribution_tx": "e6091cc167a520d2b57324b5bce5f5d9d1cb347ac1bd77c0c425c0e9f096a58a"
+    },
+    {
+      "name": "Damilola",
+      "address": "GAEBWTJO5VPIJWCQGZGAEZMIL3NWQL32LOSODGAUNA6ISJY3JETGQBNF",
+      "contribution_tx": "d018c2f3456ff003011b48923253b36b77eedf1b3c666ebdd3b4c9480ffdac9f"
+    },
+    {
+      "name": "Efe",
+      "address": "GCQAJT23YU5A3GJPAWT6B7KTYHYSD34EINTK4PDRLUK5LUKNQUXG47HN",
+      "contribution_tx": "94309851dd3d7e21828dadd3ad4fe34028721d1ebae0d15fce432c32a31208a8"
+    }
+  ],
+  "recipient": "Adaeze",
+  "payout_xlm": "50",
+  "payout_tx": "0f718c4834f3aa8c8a07854e7eff40a4208434c5b28e43774f5e3e592fa2c1ce"
+}
