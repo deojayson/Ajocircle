@@ -30,7 +30,7 @@ code{word-break:break-all;color:#dbe4ff}.verify{margin-top:14px;padding:14px;bor
 <label>Contribution (XLM)<input id="amount" type="number" value="25"></label>
 <label>Frequency<select id="freq"><option>Weekly</option><option>Monthly</option></select></label>
 <label>Members (comma separated)<input id="people" value="Adaeze, Bola, Chidi, Damilola, Efe"></label>
-<button onclick="createCircle()">Create circle preview</button>
+<button onclick="createCircle()">Create my demo circle</button>
 <div id="preview" class="small" style="margin-top:16px"></div>
 <hr style="border-color:var(--line);margin:22px 0">
 <h3>How it works</h3><p class="small">1. Members agree contribution and rotation order.<br>2. Each member pays the pot on Stellar.<br>3. AjoCircle verifies transaction hashes on Horizon.<br>4. The pot pays that round’s recipient.<br>5. Late or missing payments stay visible to the group.</p>
@@ -44,10 +44,26 @@ fetch('demo-proof.json').then(r=>r.json()).then(async p=>{
  const tx=await fetch(`${p.horizon}/transactions/${p.payout_tx}`).then(r=>r.json());
  document.getElementById('verify').innerHTML=`✅ Payout verified on Stellar testnet: <b>${p.payout_xlm} XLM to ${p.recipient}</b><br><a target="_blank" href="${explorer(p.payout_tx)}">View payout transaction</a><br><span class="muted">Ledger ${tx.ledger} · ${new Date(tx.created_at).toLocaleString()}</span>`;
 }).catch(e=>{document.getElementById('members').textContent='Could not load demo proof. Serve this folder over HTTP.'});
+let demo={people:[],paid:[],amount:0,round:1};
 function createCircle(){
- const people=document.getElementById('people').value.split(',').map(s=>s.trim()).filter(Boolean);
- const amount=+document.getElementById('amount').value||0;
- document.getElementById('preview').innerHTML=`<b>${document.getElementById('name').value}</b><br>${people.length} members · ${amount} XLM ${document.getElementById('freq').value.toLowerCase()} · pot ${(people.length*amount)} XLM<br><br>Rotation:<br>${people.map((p,i)=>`${i+1}. ${p}`).join('<br>')}`;
+ demo.people=document.getElementById('people').value.split(',').map(s=>s.trim()).filter(Boolean);
+ demo.amount=+document.getElementById('amount').value||0; demo.paid=demo.people.map(()=>false); demo.round=1;
+ const q=new URLSearchParams({name:document.getElementById('name').value,amount:demo.amount,freq:document.getElementById('freq').value,people:demo.people.join(',')});
+ history.replaceState(null,'','?'+q.toString()); renderDemo();
 }
+function pay(i){demo.paid[i]=true;renderDemo()}
+function nextRound(){if(demo.paid.every(Boolean)){demo.round++;demo.paid=demo.people.map(()=>false);renderDemo()}}
+function renderDemo(){
+ const pot=demo.people.length*demo.amount, paid=demo.paid.filter(Boolean).length, recipient=demo.people[(demo.round-1)%demo.people.length];
+ document.getElementById('preview').innerHTML=`<b>${document.getElementById('name').value}</b><br>${demo.people.length} members · ${demo.amount} XLM ${document.getElementById('freq').value.toLowerCase()} · pot ${pot} XLM<br>Round ${demo.round} recipient: <b>${recipient}</b> · ${paid}/${demo.people.length} paid<br><br>`+
+ demo.people.map((person,i)=>`<div class="member"><span>${i+1}. ${person}</span>${demo.paid[i]?'<span class="badge">Paid</span>':`<button style="width:auto;padding:8px 12px" onclick="pay(${i})">Pay ${demo.amount} XLM</button>`}</div>`).join('')+
+ (paid===demo.people.length&&demo.people.length?`<div class="verify">✅ Pot complete: ${pot} XLM pays ${recipient}.<br><button style="margin-top:10px" onclick="nextRound()">Start next round</button></div>`:'')+
+ `<p class="small">Share this demo: copy the page URL — your circle settings are in the link. Payments here are simulated; the Lagos Friends round on the left is real Stellar testnet proof.</p>`;
+}
+const params=new URLSearchParams(location.search);
+if(params.get('name'))document.getElementById('name').value=params.get('name');
+if(params.get('amount'))document.getElementById('amount').value=params.get('amount');
+if(params.get('freq'))document.getElementById('freq').value=params.get('freq');
+if(params.get('people'))document.getElementById('people').value=params.get('people');
 createCircle();
 </script></body></html>
