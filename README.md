@@ -8,6 +8,10 @@ In Nigeria, these groups are called **ajo** or **esusu**: friends, families or c
 
 Around the world, communities save in rotating circles. In Nigeria it is ajo/esusu, in Mexico tanda, in the Philippines paluwagan, in India chit funds, in South Africa stokvels. The names differ, but the problem is the same: trust without transparent records. AjoCircle starts from the Nigerian ajo experience and builds for rotating savings circles everywhere.
 
+## Live demo
+
+https://deojayson.github.io/Ajocircle/
+
 ## Demo round on Stellar testnet
 
 The included `demo-proof.json` records a completed demo round:
